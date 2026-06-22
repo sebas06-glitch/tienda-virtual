@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Admin — Nextstep Wear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css"/>
+    <script src="admin.js" defer></script>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">Nextstep<span>Wear</span></div>
+    <nav class="sidebar-nav">
+        <button class="nav-item active" onclick="showSection('inventario')">
+            <i class="fas fa-box-open"></i> Inventario
+        </button>
+        <button class="nav-item" onclick="showSection('agregar')">
+            <i class="fas fa-plus-circle"></i> Agregar Producto
+        </button>
+        <button class="nav-item" onclick="showSection('estadisticas')">
+            <i class="fas fa-chart-bar"></i> Estadísticas
+        </button>
+    </nav>
+    <div class="sidebar-footer">
+        <a href="tienda.html" class="btn-volver"><i class="fas fa-store"></i> Ver tienda</a>
+        <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Salir</button>
+    </div>
+</aside>
+
+<!-- Main -->
+<main class="main">
+
+    <!-- Header -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <h1 class="page-title" id="pageTitle">Inventario</h1>
+            <span class="page-sub" id="pageSub">Gestiona todos tus productos</span>
+        </div>
+        <div class="topbar-right">
+            <span class="admin-badge"><i class="fas fa-user-shield"></i> Admin</span>
+        </div>
+    </header>
+    <!-- ── INVENTARIO ── -->
+    <section class="section" id="section-inventario">
+        <div class="toolbar">
+            <div class="search-wrap">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Buscar producto..." oninput="renderTable()"/>
+            </div>
+            <div class="filter-group">
+                <select class="select-filter" id="catFilter" onchange="renderTable()">
+                    <option value="all">Todas las categorías</option>
+                    <option value="Selecciones y Clubes">Selecciones y Clubes</option>
+                    <option value="Calzado">Calzado</option>
+                    <option value="Ropa">Ropa</option>
+                    <option value="Ofertas">Ofertas</option>
+                </select>
+                <select class="select-filter" id="stockFilter" onchange="renderTable()">
+                    <option value="all">Todo el stock</option>
+                    <option value="low">Stock bajo (≤5)</option>
+                    <option value="out">Sin stock</option>
+                    <option value="ok">Stock OK</option>
+                </select>
+            </div>
+        </div>
+        <div class="stats-row">
+            <div class="stat-chip"><span id="statTotal">0</span><small>Productos</small></div>
+            <div class="stat-chip accent"><span id="statLow">0</span><small>Stock bajo</small></div>
+            <div class="stat-chip danger"><span id="statOut">0</span><small>Sin stock</small></div>
+            <div class="stat-chip ok"><span id="statValue">$0</span><small>Valor inventario</small></div>
+        </div>
+        <div class="table-wrap">
+            <table class="inv-table">
+                <thead>
+                    <tr>
+                        <th>Imagen</th>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Precio anterior</th>
+                        <th>Stock</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </section>
+    <!-- ── AGREGAR PRODUCTO ── -->
+    <section class="section hidden" id="section-agregar">
+        <div class="form-card">
+            <h2 class="form-title">Nuevo Producto</h2>
+            <div class="form-grid">
+                <div class="field">
+                    <label>Nombre del producto</label>
+                    <input type="text" id="f-name" placeholder="Ej: Camiseta Colombia Local"/>
+                </div>
+                <div class="field">
+                    <label>Categoría</label>
+                    <select id="f-cat">
+                        <option value="Selecciones y Clubes">Selecciones y Clubes</option>
+                        <option value="Calzado">Calzado</option>
+                        <option value="Ropa">Ropa</option>
+                        <option value="Ofertas">Ofertas</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Precio (COP)</label>
+                    <input type="number" id="f-price" placeholder="85000"/>
+                </div>
+                <div class="field">
+                    <label>Precio anterior (opcional)</label>
+                    <input type="number" id="f-oldprice" placeholder="120000"/>
+                </div>
+                <div class="field">
+                    <label>Stock inicial</label>
+                    <input type="number" id="f-stock" placeholder="10" value="10"/>
+                </div>
+                <div class="field">
+                    <label>Badge</label>
+                    <select id="f-badge">
+                        <option value="new">Nuevo</option>
+                        <option value="sale">Oferta</option>
+                        <option value="">Sin badge</option>
+                    </select>
+                </div>
+                <div class="field full">
+                    <label>URL de imagen</label>
+                    <input type="text" id="f-img" placeholder="https://res.cloudinary.com/..."/>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn-save" onclick="addProduct()"><i class="fas fa-plus"></i> Agregar producto</button>
+                <button class="btn-clear" onclick="clearForm()">Limpiar</button>
+            </div>
+            <div class="form-msg hidden" id="formMsg"></div>
+        </div>
+    </section>
+    <!-- ── ESTADÍSTICAS ── -->
+    <section class="section hidden" id="section-estadisticas">
+        <div class="stats-grid" id="statsGrid"></div>
+    </section>
+</main>
+<!-- Modal editar -->
+<div class="modal-bg hidden" id="modalBg" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Editar Producto</h3>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="field"><label>Nombre</label><input type="text" id="m-name"/></div>
+            <div class="field"><label>Categoría</label>
+                <select id="m-cat">
+                    <option value="Selecciones y Clubes">Selecciones y Clubes</option>
+                    <option value="Calzado">Calzado</option>
+                    <option value="Ropa">Ropa</option>
+                    <option value="Ofertas">Ofertas</option>
+                </select>
+            </div>
+            <div class="field"><label>Precio</label><input type="number" id="m-price"/></div>
+            <div class="field"><label>Precio anterior</label><input type="number" id="m-oldprice"/></div>
+            <div class="field"><label>Stock</label><input type="number" id="m-stock"/></div>
+            <div class="field"><label>URL imagen</label><input type="text" id="m-img"/></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-save" onclick="saveEdit()">Guardar cambios</button>
+            <button class="btn-clear" onclick="closeModal()">Cancelar</button>
+        </div>
+    </div>
+</div>
+<div class="toast-admin hidden" id="toastAdmin"></div>
+</body>
+</html>

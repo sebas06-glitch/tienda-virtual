@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Admin — Nextstep Wear</title>
+    <link rel="stylesheet" href="login.css">
+    <script src="login.js"></script>
+    <link rel="stylesheet" href="tienda.html">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+    <div class="login-box">
+        <div class="login-logo">Nextstep Wear</div>
+        <div class="login-sub">Panel de Administración</div>
+    <div class="field">
+        <label>Usuario</label>
+        <input type="text" id="usuario" placeholder="admin" autocomplete="off"/>
+    </div>
+    <div class="field">
+        <label>Contraseña</label>
+        <input type="password" id="password" placeholder="••••••••" onkeydown="if(event.key==='Enter') login()"/>
+    </div>
+        <button class="btn-login" onclick="login()">Entrar al Panel</button>
+        <div class="error" id="error">Usuario o contraseña incorrectos.</div>
+        <a class="back-link" href="tienda.html">← Volver a la tienda</a>
+        </div>
+</body>
+</html>

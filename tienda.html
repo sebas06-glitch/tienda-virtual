@@ -1,0 +1,124 @@
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Nextstep wear</title>
+        <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="tienda.css"/>
+        <script src="tienda.js" defer></script>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    </head>
+    <body>
+        <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>Tu Carrito</h3>
+        <button class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total</span>
+            <span id="cartTotal">$0</span>
+        </div>
+            <button class="checkout-btn" onclick="finalizarCompra()">Finalizar Compra </button>
+        </div>
+    </div>
+</div>
+    <!-- Nav -->
+    <nav id="navbar">
+    <a class="logo" href="#">Nextstep wear</a>
+    <ul class="nav-links">
+        <li><a href="" class="active" onclick="filterProducts('all')">Todo</a></li>
+        <li><a href="" onclick="filterProducts('ropa')">Ropa</a></li>
+        <li><a href="" onclick="filterProducts('calzado')">Calzado</a></li>
+        <li><a href="" onclick="filterProducts('gorras')">Mundial y equipos</a></li>
+        <li><a href="" onclick="filterProducts('Ofertas')">Ofertas</a></li>
+    </ul>
+    <div class="nav-right">
+        <button class="btn-login" onclick="irLogin()" title="Iniciar sesión">
+            👤
+        </button>
+    <button class="cart-btn" onclick="toggleCart()">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+</div>
+    </nav>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-image-box">
+            <span class="hero-badge">⭐ Lo más vendido</span>👟
+        </div>
+        </div>
+        <div style="position:relative; z-index:1;">
+        <h1 class="hero-title">DEFINE<br>TU <span>ESTILO</span></h1>
+        <p class="hero-sub">Ropa, calzado y gorras para destacar, no encajar.</p>
+        <div class="hero-cta">
+        <button class="btn-primary" onclick="scrollToProducts()">Ver Colección</button>
+        </div>
+    </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+    <div class="section-header">
+        <h2 class="section-title">EXPLORAR POR <em>CATEGORÍA</em></h2>
+    </div>
+    <div class="cat-grid">
+        <a class="cat-card" href="#" onclick="filterProducts('selecciones y Clubes')">
+        <div class="cat-icon">🏆</div>
+        <span class="cat-label">Selecciones y Clubes</span>
+        </a>
+        <a class="cat-card" href="#" onclick="filterProducts('calzado')">
+        <div class="cat-icon">👟</div>
+        <span class="cat-label">Calzado</span>
+        </a>
+        <a class="cat-card" href="#" onclick="filterProducts('ropa')">
+        <div class="cat-icon">👕</div>
+        <span class="cat-label">Ropa</span>
+        </a>
+        <a class="cat-card" href="#" onclick="filterProducts('Ofertas')">
+        <div class="cat-icon">🔥</div>
+        <span class="cat-label">Ofertas</span>
+        </a>
+    </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products">
+    <div class="section-header">
+        <h2 class="section-title">LO MÁS <em>NUEVO</em></h2>
+    </div>
+
+    <div class="filter-tabs" id="filterTabs">
+        <button class="tab active" onclick="filterProducts('all', this)">Todo</button>
+        <button class="tab" onclick="filterProducts('Selecciones y Clubes', this)">Selecciones y Clubes</button>
+        <button class="tab" onclick="filterProducts('Calzado', this)">Calzado</button>
+        <button class="tab" onclick="filterProducts('Ropa', this)">Ropa</button>
+        <button class="tab" onclick="filterProducts('Ofertas', this)">Ofertas</button>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+
+    </section>
+    <!-- Footer -->
+    <footer>
+    <div class="footer-top">
+        <div>
+        <span class="footer-logo">Nextstep wear</span>
+        <p class="footer-desc">Moda urbana sin compromiso.<br>Diseñada para los que se atreven a ser diferentes.</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2025 Nextstep wear. Todos los derechos reservados.</span>
+        <span>Bogotá, Colombia 🇨🇴</span>
+    </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    </body>
+    </html>
